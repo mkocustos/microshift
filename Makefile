@@ -10,7 +10,10 @@ USHIFT_GITREF ?= main
 # The OKD version is common to all architectures of the build, while the OKD
 # release image repositories differ per architecture (see below). The version
 # defaults to the latest release available for every architecture.
-OKD_VERSION_TAG ?= $$(./src/okd/get_version.sh latest-arm64)
+# Optional OKD x.y stream (e.g. '4.22') to build against. Empty means latest,
+# which is what main is built with. Release branches must pin their stream.
+OKD_VERSION_STREAM ?=
+OKD_VERSION_TAG ?= $$(./src/okd/get_version.sh latest-arm64 "$(OKD_VERSION_STREAM)")
 RPM_OUTDIR ?=
 SRPM_WORKDIR ?=
 
