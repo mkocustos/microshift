@@ -14,8 +14,10 @@ name: copr-stable
 # credentials. Pulling the component images does: the target host needs a
 # pull secret in /etc/crio/openshift-pull-secret.
 #
-# Moving to the next minor (e.g. 4.23) is a deliberate manual change of
-# OCP_CHANNEL below, never automatic.
+# Moving to the next minor is a deliberate manual change of OCP_CHANNEL below,
+# never automatic. After 4.22 came 5.0 (there is no 4.23); the next one is 5.1.
+# The COPR repository then holds builds of both minors; the host only moves to
+# the new minor on an explicit, pinned upgrade.
 #
 # Required repository configuration:
 #   secret COPR_CONFIG             - contents of ~/.config/copr (https://copr.fedorainfracloud.org/api/)
@@ -28,7 +30,7 @@ on:
   workflow_dispatch:
     inputs:
       ocp-version:
-        description: "OpenShift version (e.g. 4.22.20). Empty: newest in the stable channel."
+        description: "OpenShift version (e.g. 5.0.3). Empty: newest in the stable channel. Another minor (e.g. 4.22.25) builds that one on purpose."
         default: ""
         type: string
       force:
@@ -46,7 +48,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  OCP_CHANNEL: stable-4.22
+  OCP_CHANNEL: stable-5.0
   # Highest age of the MicroShift tag in use while the channel already has a
   # newer, untagged z-stream. Upstream gaps between tags reached 42 days in 4.22.
   MAX_TAG_AGE_DAYS: "60"

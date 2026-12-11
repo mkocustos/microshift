@@ -39,7 +39,7 @@ jobs:
   # Resolve which 4.y to build. The newest release branch is not necessarily
   # buildable: openshift/microshift branches a release before the OKD payload
   # of that stream exists, and both architectures are needed because
-  # srpm.Containerfile resolves the cross-arch tag of the same stream.
+  # srpm.Containerfile uses the same OKD tag for x86_64 and aarch64.
   setup:
     if: github.repository == 'mkocustos/microshift'
     runs-on: ubuntu-24.04
